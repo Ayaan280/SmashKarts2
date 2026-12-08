@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cropped Zoom Embed</title>
+    <style>
+        :root {
+            /* 1. ADJUST THESE THREE VALUES */
+            --zoom: 1.5;        /* 1.5 = 150% zoom. Increase to zoom in closer */
+            --offset-x: -100px; /* Negative moves content LEFT, positive moves RIGHT */
+            --offset-y: -150px; /* Negative moves content UP, positive moves DOWN */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Hides everything outside the screen */
+            background: #000;
+        }
+
+        .crop-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            /* Expands the iframe dimensions so scaling doesn't leave black bars */
+            width: calc(100vw / var(--zoom));
+            height: calc(100vh / var(--zoom));
+            border: none;
+            
+            /* Applies the zoom and shifts the position */
+            transform-origin: 0 0;
+            transform: scale(var(--zoom)) translate(var(--offset-x), var(--offset-y));
+        }
+    </style>
+</head>
+<body>
+    <div class="crop-container">
+        <iframe src="https://www.izzygames.com/smash-karts-t7683.html?msclkid=1091a2ecacab1b1ca7b7c9f4c0bc1abd&utm_source=bing&utm_medium=cpc&utm_campaign=Google%20Search%20Games%20Auto%20Text-Links&utm_term=smash%20karts&utm_content=IZG%20-%20Smash%20Karts" scrolling="no" allowfullscreen></iframe>
+    </div>
+</body>
+</html>
