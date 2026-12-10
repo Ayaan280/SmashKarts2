@@ -1,58 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smash Karts unblocked by Ayaan K</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smash Karts unblocked by Ayaan K</title>
+  <link rel="icon" type="image/avif" href="favicon.avif">
+  <style>
+    :root {
+      /* 1. ADJUST THESE THREE VALUES */
+      --zoom: 1.15;       /* Zooms in so the game fills the viewport */
+      --offset-x: -260px; /* Shifts left to hide the orange sidebar */
+      --offset-y: -140px; /* Shifts up to hide the top header text */
+    }
 
-    <link rel="icon" type="image/avif" href="favicon.avif">
-    
-    <style>
-        :root {
-            /* 1. ADJUST THESE THREE VALUES */
-            --zoom: 0.87;        /* 1.5 = 150% zoom. Increase to zoom in closer */
-            --offset-x: -25px; /* Negative moves content LEFT, positive moves RIGHT */
-            --offset-y: -82px; /* Negative moves content UP, positive moves DOWN */
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden; /* Hides everything outside the screen */
-            background: #000;
-        }
+    .crop-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
 
-        .crop-container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            /* Expands the iframe dimensions so scaling doesn't leave black bars */
-            width: calc(100vw / var(--zoom));
-            height: calc(100vh / var(--zoom));
-            border: none;
-            
-            /* Applies the zoom and shifts the position */
-            transform-origin: 0 0;
-            transform: scale(var(--zoom)) translate(var(--offset-x), var(--offset-y));
-        }
-    </style>
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      /* Adds extra width/height to cover the shifted offsets */
+      width: calc((100vw / var(--zoom)) + 300px);
+      height: calc((100vh / var(--zoom)) + 200px);
+      border: none;
+      transform-origin: 0 0;
+      transform: scale(var(--zoom)) translate(var(--offset-x), var(--offset-y));
+    }
+  </style>
 </head>
 <body>
-    <div class="crop-container">
-        <iframe src="https://sites.google.com/site/unblockedwtf/smash-karts" scrolling="no" allowfullscreen></iframe>
-    </div>
+  <div class="crop-container">
+    <iframe src="https://sites.google.com/site/unblockedwtf/smash-karts" scrolling="no" allowfullscreen></iframe>
+  </div>
 </body>
 </html>
